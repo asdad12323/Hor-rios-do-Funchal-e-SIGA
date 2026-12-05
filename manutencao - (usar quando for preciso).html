@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FBB900">
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Em manutenção · Horários do Funchal em Tempo Real</title>
+<link rel="icon" type="image/png" href="https://i.postimg.cc/qMsDfTfb/Logo-Horarios-do-Funchal-Favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--y:#FBB900;--y-soft:#FFF3CC;--yink:#1d1500;--ink:#14181c;--mute:#66737b;--line:#e8ecee;--soft:#f4f6f7;--blue:#1a73e8;--ok:#17894a;
+--bg:#e9edef;--card:#fff;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sh1:0 6px 24px rgba(20,24,28,.18)}
+:root[data-theme=dark]{--bg:#0f1316;--card:#1a2025;--ink:#eef2f4;--mute:#9aa7ae;--line:#2c353b;--y-soft:#3a2e08;--sh1:0 6px 24px rgba(0,0,0,.5)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1316;--card:#1a2025;--ink:#eef2f4;--mute:#9aa7ae;--line:#2c353b;--y-soft:#3a2e08;--sh1:0 6px 24px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.4 "Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+display:flex;flex-direction:column;min-height:100dvh;padding:calc(10px + var(--sat)) 10px calc(10px + var(--sab))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* mesma barra do site */
+.bar{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:999px;box-shadow:var(--sh1);padding:5px 16px 5px 5px;max-width:560px;width:100%;margin:0 auto}
+.ib{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--y);color:var(--yink);flex:none}
+.brand{line-height:1.2;min-width:0}
+.brand b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.brand span{display:block;font-size:12px;color:var(--mute)}
+
+main{flex:1;display:grid;place-items:center;padding:20px 0}
+.panel{width:min(480px,100%);background:var(--card);border-radius:26px;box-shadow:var(--sh1);overflow:hidden}
+
+/* percurso animado */
+.route{background:var(--y);padding:34px 28px 26px;position:relative}
+.route svg{display:block;width:100%;height:auto;overflow:visible}
+.track{stroke:rgba(29,21,0,.28);stroke-width:4;stroke-dasharray:2 10;stroke-linecap:round;fill:none}
+.stop{fill:#fff;stroke:var(--yink);stroke-width:3}
+.bus{animation:drive 7s ease-in-out infinite alternate}
+@keyframes drive{from{transform:translateX(0)}to{transform:translateX(168px)}}
+.wheel{animation:bob .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes bob{to{transform:translateY(-1.5px)}}
+
+.body{padding:22px 24px 8px}
+h1{margin:0 0 8px;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+p{margin:0 0 12px;color:var(--mute);font-size:15px;line-height:1.5}
+.note{background:var(--y-soft);border-radius:14px;padding:10px 14px;font-weight:600;font-size:13px;color:var(--ink);margin:4px 0 4px}
+
+.actions{display:flex;gap:10px;padding:14px 24px 24px;flex-wrap:wrap}
+.btn{flex:1;min-width:150px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:13px;font-weight:800;min-height:48px;text-align:center;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--yink)}
+.btn:active{transform:scale(.97)}
+
+.state{display:flex;align-items:center;gap:8px;justify-content:center;padding:0 24px 20px;font-size:12px;color:var(--mute)}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--y);box-shadow:0 0 0 0 rgba(251,185,0,.6);animation:p 2s ease-out infinite}
+@keyframes p{70%,100%{box-shadow:0 0 0 10px rgba(251,185,0,0)}}
+
+footer{text-align:center;font-size:11px;color:var(--mute);padding:4px 64px 0;line-height:1.5;min-height:48px}
+.theme{position:fixed;z-index:10;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + var(--sab));width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--ink);box-shadow:var(--sh1);display:grid;place-items:center;padding:0}
+.theme:active{transform:scale(.94)}
+.theme{position:fixed;overflow:hidden}
+.theme svg{grid-area:1/1;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.theme .sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+.theme .moon{opacity:1;transform:none}
+.theme:active svg{transform:scale(.85)}
+:root[data-theme=dark] .theme .sun{opacity:1;transform:none}
+:root[data-theme=dark] .theme .moon{opacity:0;transform:rotate(90deg) scale(.4)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{opacity:1;transform:none}:root:not([data-theme=light]) .theme .moon{opacity:0;transform:rotate(90deg) scale(.4)}}
+/* mudança suave de tema */
+body,.bar,.panel,.btn,.theme,.note,footer,.brand span,p,h1,.state{transition:background-color .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bus{transform:translateX(84px)}}
+@media(max-width:380px){h1{font-size:21px}.brand b{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="ib" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="13" rx="3"/><path d="M4 11h16M7 19.5v-3M17 19.5v-3"/><circle cx="8" cy="14" r=".6" fill="currentColor"/><circle cx="16" cy="14" r=".6" fill="currentColor"/></svg>
+  </div>
+  <div class="brand"><b>Horários do Funchal em Tempo Real</b><span>Em manutenção</span></div>
+</div>
+
+<main>
+  <section class="panel" aria-labelledby="t">
+    <div class="route" aria-hidden="true">
+      <svg viewBox="0 0 300 70">
+        <path class="track" d="M16 52H284"/>
+        <circle class="stop" cx="16" cy="52" r="8"/><circle class="stop" cx="150" cy="52" r="8"/><circle class="stop" cx="284" cy="52" r="8"/>
+        <g class="bus">
+          <rect x="0" y="12" width="60" height="30" rx="9" fill="#14181c"/>
+          <rect x="7" y="18" width="12" height="11" rx="3" fill="#fff"/><rect x="23" y="18" width="12" height="11" rx="3" fill="#fff"/><rect x="39" y="18" width="12" height="11" rx="3" fill="#fff"/>
+          <rect x="0" y="33" width="60" height="4" fill="#FBB900"/>
+          <circle class="wheel" cx="15" cy="43" r="6" fill="#14181c" stroke="#fff" stroke-width="2.5"/><circle class="wheel" cx="45" cy="43" r="6" fill="#14181c" stroke="#fff" stroke-width="2.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="body">
+      <h1 id="t">Estamos em manutenção</h1>
+      <p>Estamos a fazer melhorias no site. Voltamos em breve.</p>
+      <p class="note">Os horários oficiais continuam disponíveis no site da Horários do Funchal.</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn y" id="retry">Tentar novamente</button>
+      <a class="btn" href="https://www.horariosdofunchal.pt/index.php/viajar/horarios" target="_blank" rel="noopener">Horários oficiais</a>
+    </div>
+    <div class="state" role="status"><i class="pulse"></i><span id="msg">A verificar de 60 em 60 segundos</span></div>
+  </section>
+</main>
+
+<button type="button" class="theme" id="theme" aria-label="Alternar modo claro/escuro">
+  <svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>
+</button>
+<footer>© 2026 Funchal em Tempo Real · Projeto Independente<br>Dados: Horários do Funchal · Mapa © OpenMapTiles © OpenStreetMap</footer>
+
+<script>
+// Volta ao site sozinho quando a manutenção acabar.
+// Pede a API; se responder 200, a manutenção terminou e recarrega.
+const msg = document.getElementById('msg'), btn = document.getElementById('retry');
+async function check(manual) {
+  if (manual) msg.textContent = 'A verificar…';
+  try {
+    const r = await fetch('/api/lines', { cache: 'no-store' });
+    if (r.ok) { msg.textContent = 'Já voltámos!'; location.reload(); return; }
+  } catch {}
+  msg.textContent = manual ? 'Ainda em manutenção. Tenta daqui a pouco.' : 'A verificar de 60 em 60 segundos';
+}
+const root = document.documentElement;
+document.getElementById('theme').addEventListener('click', () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const next = dark ? 'light' : 'dark';
+  root.dataset.theme = next;
+  try { localStorage.setItem('tema', next); } catch {}
+});
+btn.addEventListener('click', () => check(true));
+setInterval(() => check(false), 60000);
+</script>
+</body>
+</html>

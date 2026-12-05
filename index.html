@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FBB900"><meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Horários do Funchal em Tempo Real</title>
+<link rel="icon" type="image/png" href="https://i.postimg.cc/0Q4KvW3d/Logo-Horarios-do-Funchal-Favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<div id="top">
+  <div class="bar">
+    <button type="button" id="burger" class="ib" aria-label="Abrir menu" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><i id="bdg" hidden></i>
+    </button>
+    <div class="brand"><b>Funchal em tempo real</b><span id="st" role="status">A carregar…</span></div>
+  </div>
+  <div id="chips" aria-label="Linhas escolhidas"></div>
+</div>
+
+<button type="button" id="locbtn" class="fab" data-s="off" aria-label="Mostrar a minha localização">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7.6"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3"/></svg>
+</button>
+
+<section id="sheet" aria-label="Autocarros">
+  <div id="shh"><div class="grab"></div><div class="sht"><h2>Autocarros</h2><span id="shc">0</span></div><span id="shs"></span></div>
+  <div id="list"><div class="empty">Escolhe uma ou mais linhas para ver os autocarros.</div></div>
+</section>
+
+<div id="scrim" hidden></div>
+
+<nav id="drawer" class="layer" aria-label="Horários e avisos" inert>
+  <div class="dh"><h2>Horários e avisos</h2><div class="acts"><button type="button" id="themebtn" class="ib x" aria-label="Alternar modo claro/escuro"><svg class="moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></button><button type="button" class="ib x" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-hor" data-t="hor" aria-selected="true" aria-controls="p-hor">Horários</button>
+    <button type="button" role="tab" id="tab-avi" data-t="avi" aria-selected="false" aria-controls="p-avi">Avisos <i id="abdg" hidden></i></button>
+  </div>
+  <section id="p-hor" role="tabpanel" aria-labelledby="tab-hor">
+    <input id="hq" type="search" placeholder="Procurar linha (ex.: 04, Amparo)" aria-label="Procurar linha">
+    <p class="hint">Linhas do Horários do Funchal abrem o PDF oficial. As da CAM e da Rodoeste mostram o horário de hoje.</p>
+    <div id="hlist"></div>
+  </section>
+  <section id="p-avi" role="tabpanel" aria-labelledby="tab-avi" hidden>
+    <div class="seg" role="group" aria-label="Filtrar avisos"><button type="button" data-f="all" aria-pressed="true">Todas as linhas</button><button type="button" data-f="mine" aria-pressed="false">As minhas</button></div>
+    <div id="alist" aria-live="polite"></div>
+  </section>
+  <footer>Dados: Horários do Funchal e Rede SIGA (CAM, Rodoeste) · Mapa © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></footer>
+</nav>
+
+<div id="picker" class="layer" role="dialog" aria-modal="true" aria-label="Escolher linhas" inert>
+  <div class="dh"><h2>Escolher linhas</h2><button type="button" class="ib x" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <input id="pq" type="search" placeholder="Procurar linha (ex.: 04, Amparo, Calheta)" aria-label="Procurar linha">
+  <div id="pops" class="ops" role="group" aria-label="Operador"></div>
+  <div id="pgrid"></div>
+  <div class="pf"><button type="button" id="pclear" class="btn">Limpar</button><button type="button" id="pdone" class="btn y">Ver autocarros</button></div>
+</div>
+
+<div id="dlg" class="layer" role="dialog" aria-modal="true" aria-labelledby="dt" inert>
+  <h2 id="dt"></h2><div id="db"></div><button type="button" class="btn y" data-close>Percebi</button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>window.API_BASE=''; // URL do servidor Node quando o front-end estiver noutro domínio, ex.: 'https://api.o-teu-site.pt'</script>
+<script src="app.js"></script>
+</body>
+</html>
